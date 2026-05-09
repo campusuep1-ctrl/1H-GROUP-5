@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College of Information Technology | UEP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --uep-red: #a32a29;
+            --uep-gold: #d4af37;
+            --text-dark: #333;
+            --uep-blue: #1a365d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- NAVIGATION --- */
+        .top-bar {
+            background: var(--uep-red);
+            color: white;
+            padding: 8px 10%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+        }
+
+        nav {
+            background: white;
+            padding: 15px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-wrapper {
+            height: 70px; width: 70px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+            overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .logo-wrapper img { height: 90%; }
+        .logo-text h1 { font-size: 1.1rem; color: var(--uep-red); line-height: 1.1; font-weight: 700; }
+
+        .nav-links { display: flex; list-style: none; gap: 20px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; font-size: 0.9rem; transition: 0.3s; cursor: pointer; }
+
+        .nav-links .enroll-btn {
+            background-color: var(--uep-red);
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+        .nav-links .enroll-btn:hover { background-color: #822221; }
+
+        /* --- DROPDOWN --- */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 220px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-top: 3px solid var(--uep-red);
+        }
+        .dropdown-content a {
+            color: #0066cc;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #f1f1f1;
+        }
+        .dropdown-content a:hover { background-color: #f9f9f9; }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        /* --- PLATFORM MODAL --- */
+        #admissionOverlay {
+            display: none; 
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        .admission-modal-box {
+            background: white;
+            padding: 40px;
+            width: 95%;
+            max-width: 700px;
+            border-radius: 12px;
+            position: relative;
+            text-align: center;
+            animation: popIn 0.3s ease-out;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .close-admission {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #888;
+        }
+        .platform-container { display: flex; gap: 20px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+        .platform-card {
+            flex: 1; min-width: 250px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 30px 15px;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+        .platform-card:hover { border-color: var(--uep-red); transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .platform-card img { width: 80px; margin-bottom: 15px; }
+
+        /* --- PAGE CONTENT --- */
+        .ad-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        .ad-image {
+            flex: 1; min-width: 300px; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 5px solid var(--uep-gold);
+        }
+        .ad-image img { width: 100%; height: auto; display: block; }
+        .ad-content { flex: 1; min-width: 300px; }
+        .ad-content span { color: var(--uep-red); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; }
+        .ad-content h2 { font-size: 2.5rem; color: var(--text-dark); margin: 10px 0 20px; line-height: 1.2; }
+        .ad-content p { color: #666; line-height: 1.8; margin-bottom: 25px; }
+        .ad-features { list-style: none; margin-bottom: 30px; }
+        .ad-features li { margin-bottom: 12px; display: flex; align-items: center; gap: 10px; font-weight: 500; }
+        .ad-features li::before { content: '✓'; color: var(--uep-gold); font-weight: bold; }
+
+        footer { background: #a32a29; color: white; padding: 40px 10%; text-align: center; margin-top: 40px; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .ad-container { flex-direction: column; text-align: center; }
+            .ad-features li { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span>Email: info@uep.edu.ph</span>
+        <span>📍 Canarvacanan, Binalonan, Pangasinan</span>
+    </div>
+
+    <nav>
+        <div class="logo-area">
+            <div class="logo-wrapper"><img src="logo.png" alt="UEP Logo"></div>
+            <div class="logo-text"><h1>UNIVERSITY OF <br>EASTERN PANGASINAN</h1></div>
+        </div>
+        <ul class="nav-links">
+             <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li class="dropdown">
+                <a href="#">Courses ▾</a>
+                <div class="dropdown-content">
+                    <a href="education.html">Education</a>
+                    <a href="HOSPITALITY MANAGMENT.html">Hospitality Management</a>
+                    <a href="criminology.html">Criminology</a>
+                    <a href="BUSINESS EDUCATION.html">Business Education</a>
+                    <a href="INFORMATION TECHNOLOGY.html">Information Technology</a>
+                    <a href="MIDWIFery.html">Midwifery</a>
+                    <a href="ACCOUNTANCY.html">Accountancy</a>
+                    <a href="CIVIL ENGINEERING.html">Civil Engineering</a>
+                </div>
+            </li>
+             <li><a href="ADMISSION.html">Admission</a></li>
+             <li><a href="Enroll.html">Contact_Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- PLATFORM SELECTOR MODAL -->
+    <div id="admissionOverlay">
+        <div class="admission-modal-box">
+            <span class="close-admission" onclick="closeAdmission()">&times;</span>
+            <img src="logo.png" alt="Logo" style="height: 60px; margin-bottom: 10px;">
+            <h2 style="color: var(--uep-blue);">Select Your Platform</h2>
+            <div class="platform-container">
+                <a href="https://sis.uep.edu.ph" class="platform-card">
+                    <img src="students.png" alt="SIS">
+                    <h3>SIS Portal</h3>
+                    <p>Grades & Enrollment</p>
+                </a>
+                <a href="https://lms.uep.edu.ph" class="platform-card">
+                    <img src="sed.png" alt="LMS">
+                    <h3>LMS Portal</h3>
+                    <p>E-Learning & Activities</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <section class="ad-container">
+        <div class="ad-image">
+            <img src="INFORMATION TECHNOLOGY.jpg" alt="Information Technology at UEP">
+        </div>
+        <div class="ad-content">
+            <span>Code • Innovate • Transform</span>
+            <h2>Innovating the Future through Technology</h2>
+            <p>
+                Ang ating <b>Bachelor of Science in Information Technology</b> ay idinisenyo upang ihanda ang mga estudyante sa mabilis na mundo ng digital technology. Mula sa software development hanggang sa network security, binibigyan namin kayo ng hands-on experience para maging handa sa global IT industry.
+            </p>
+            <ul class="ad-features">
+                <li>Software & Web Development Training</li>
+                <li>Network Administration & Cybersecurity</li>
+                <li>Mobile Application Development</li>
+                <li>Modern Computer Laboratories & Facilities</li>
+            </ul>
+            <p style="margin-bottom: 25px;">Maging bahagi ng digital revolution at bumuo ng teknolohiyang magpapabago sa mundo!</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Binalonan, Pangasinan | (075) 562-3481</p>
+        <div style="font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 10px;">
+            &copy; 2026 University of Eastern Pangasinan.
+        </div>
+    </footer>
+
+    <script>
+        function openAdmission() {
+            document.getElementById('admissionOverlay').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeAdmission() {
+            document.getElementById('admissionOverlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        window.onclick = function(event) {
+            const overlay = document.getElementById('admissionOverlay');
+            if (event.target == overlay) closeAdmission();
+        }
+    </script>
+</body>
+</html>

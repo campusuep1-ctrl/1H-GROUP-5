@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University of Eastern Pangasinan | Contact & Admission</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --uep-red: #a32a29;
+            --uep-gold: #d4af37;
+            --primary-blue: #003366;
+            --bg-light: #f4f7f6;
+            --text-dark: #333;
+            --text-nav: #1a2a3a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER SECTION --- */
+        .top-bar {
+            background: var(--uep-red);
+            color: white;
+            padding: 8px 10%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+        }
+
+        nav {
+            background: white;
+            padding: 15px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .logo-wrapper {
+            height: 70px; width: 70px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        .logo-wrapper img { height: 90%; }
+        .logo-text h1 { font-size: 1.1rem; color: var(--uep-red); line-height: 1.1; font-weight: 700; }
+
+        .nav-links { display: flex; list-style: none; gap: 20px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-nav); font-weight: 500; font-size: 0.9rem; transition: 0.3s; cursor: pointer; }
+        .nav-links a:hover { color: var(--uep-red); }
+
+        /* --- ENROLL NOW BUTTON --- */
+        .btn-enroll {
+            background-color: var(--uep-red);
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 50px;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+        .btn-enroll:hover {
+            background-color: var(--primary-blue);
+            box-shadow: 0 4px 15px rgba(163, 42, 41, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* --- DROPDOWN --- */
+        .dropdown { position: relative; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 240px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+            z-index: 1;
+            top: 100%; left: 0;
+            border-radius: 4px;
+            padding: 10px 0;
+            border-top: 3px solid var(--uep-red);
+        }
+        .dropdown-content a {
+            color: var(--text-nav);
+            padding: 10px 20px;
+            display: block;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .dropdown-content a:hover { background-color: #f8f8f8; color: var(--uep-red); }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        /* --- MAIN CONTENT --- */
+        .page-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 75vh;
+            padding: 40px 20px;
+        }
+
+        .section-title { font-size: 2.2rem; color: var(--primary-blue); margin-bottom: 10px; font-weight: 700; text-align: center; }
+        .section-subtitle { color: #666; margin-bottom: 40px; text-align: center; }
+
+        /* --- CARDS --- */
+        .card-container { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; }
+        .card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            width: 280px;
+            padding: 45px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--uep-red); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .card img { width: 110px; height: 110px; margin-bottom: 25px; object-fit: contain; }
+        .card h3 { font-size: 1.4rem; color: var(--primary-blue); letter-spacing: 1px; }
+
+        /* --- FORM VIEW --- */
+        #form-view { display: none; justify-content: center; padding: 60px 20px; }
+        .form-card {
+            background: white; padding: 40px; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 700px; width: 100%;
+            border-top: 5px solid var(--uep-red);
+            position: relative;
+        }
+        .close-btn { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #999; }
+        
+        .input-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--primary-blue); font-size: 0.9rem; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .btn-submit { background: var(--uep-red); color: white; border: none; padding: 15px; width: 100%; border-radius: 6px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .btn-submit:hover { background: #822221; }
+
+        #success-msg { display: none; text-align: center; padding: 40px 0; }
+        .success-icon { width: 80px; height: 80px; background: #2ecc71; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin: 0 auto 20px; }
+
+        footer { background: var(--uep-red); color: white; text-align: center; padding: 30px; margin-top: 50px; }
+        .project-footer { font-size: 0.75rem; margin-top: 10px; opacity: 0.8; letter-spacing: 1px; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span>📧 info@uep.edu.ph</span>
+        <span>📍 Binalonan, Pangasinan</span>
+    </div>
+
+    <nav>
+        <div class="logo-area">
+            <div class="logo-wrapper"><img src="logo.png" alt="UEP Logo"></div>
+            <div class="logo-text"><h1>UNIVERSITY OF <br>EASTERN PANGASINAN</h1></div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li class="dropdown">
+                <a href="#">Courses ▾</a>
+                <div class="dropdown-content">
+                    <a href="education.html">Education</a>
+                    <a href="HOSPITALITY MANAGMENT.html">Hospitality Management</a>
+                    <a href="criminology.html">Criminology</a>
+                    <a href="BUSINESS EDUCATION.html">Business Education</a>
+                    <a href="INFORMATION TECHNOLOGY.html">Information Technology</a>
+                    <a href="MIDWIFery.html">Midwifery</a>
+                    <a href="ACCOUNTANCY.html">Accountancy</a>
+                    <a href="CIVIL ENGINEERING.html">Civil Engineering</a>
+                </div>
+            </li>
+            <li><a href="ADMISSION.html">Admission</a></li>
+            <li><a href="Enroll.html">Contact_Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- SELECTION VIEW -->
+    <div class="page-content" id="selection-view">
+        <h1 class="section-title">Admission Portal</h1>
+        <p class="section-subtitle">Please select your student status to continue with the inquiry.</p>
+        
+        <div class="card-container">
+            <div class="card" onclick="openForm('New Student')">
+                <img src="https://cdn-icons-png.flaticon.com/512/3449/3449692.png" alt="New Student">
+                <h3>NEW STUDENT</h3>
+            </div>
+
+            <div class="card" onclick="openForm('Old Student')">
+                <img src="https://cdn-icons-png.flaticon.com/512/201/201818.png" alt="Old Student">
+                <h3>OLD STUDENT</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- FORM VIEW -->
+    <div id="form-view">
+        <div class="form-card">
+            <button class="close-btn" onclick="location.reload()">✕</button>
+            <form id="contactForm">
+                <h2 id="form-title" style="color: var(--uep-red); margin-bottom: 5px;">Contact Inquiry</h2>
+                <p style="margin-bottom: 25px; color: #666;">Fill out the form below and we'll contact you shortly.</p>
+
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="userName" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="userEmail" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <!-- Updated Input Logic -->
+                        <input type="tel" 
+                               id="userPhone" 
+                               inputmode="numeric" 
+                               maxlength="11" 
+                               oninput="this.value = this.value.replace(/[^0-9]/g, '');" 
+                               placeholder="">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>COURSE</label>
+                    <select id="formCategory" required>
+                        <option value="" disabled selected>Choose COURSE</option>
+                        <option>BS INFORMATION TECHNOLOGY</option>
+                        <option>BS CIVIL ENGINEERING</option>
+                        <option>BS ACCOUNTANCY</option>
+                        <option>BS CRIMINOLOGY</option>
+                        <option>BS HOSPITALITY MANAGEMENT</option>
+                        <option>BS MIDWIFERY</option>
+                        <option>BS EDUCATION</option>
+                        <option>BS BUSINESS EDUCATION</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Your Message</label>
+                    <textarea id="userMessage" rows="4" placeholder="How can we help you?" required></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn-submit">Submit Inquiry</button>
+            </form>
+
+            <div id="success-msg">
+                <div class="success-icon">✓</div>
+                <h3>Thank You!</h3>
+                <p>Your inquiry has been sent successfully. Please wait for our email.</p>
+                <button onclick="goToHome()" class="btn-submit" style="margin-top: 30px; background: var(--primary-blue);">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 University of Eastern Pangasinan. All Rights Reserved.</p>
+        <p class="project-footer">UEP - TECHNOLOGY IN FITNESS ACTIVITY</p>
+    </footer>
+
+    <script>
+        function openForm(type) {
+            document.getElementById('form-title').innerText = type + " Inquiry";
+            document.getElementById('selection-view').style.display = 'none';
+            document.getElementById('form-view').style.display = 'flex';
+            window.scrollTo(0, 0);
+        }
+
+        function goToHome() {
+            window.location.href = "ACTIVITY_1 GROUP 5.html"; 
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.innerText = "Processing (3s)...";
+            btn.disabled = true;
+
+            setTimeout(function() {
+                document.getElementById('contactForm').style.display = 'none';
+                document.getElementById('success-msg').style.display = 'block';
+            }, 3000);
+        });
+
+        const homeLink = document.getElementById('home-link');
+        if(homeLink) {
+            homeLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                goToHome();
+            });
+        }
+    </script>
+</body>
+</html>
